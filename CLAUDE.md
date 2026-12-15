@@ -1,7 +1,7 @@
 # CLAUDE.md — bakerydemo 현대화 프로젝트 지침
 
 > 이 프로젝트는 Claude Code 실습 키트(`modernize/`) 안에 있으며, 에이전트 지침은 이 `CLAUDE.md` 하나다(`AGENTS.md`는 쓰지 않는다).
-> 마지막 실측: 2026-12-15
+> 마지막 실측·점검: 2026-12-15 (같은 날 사용자가 실행 명령·폴더 규칙·공통 규칙·보고 형식을 확정해 개정함 → 12절 결정 기록)
 
 ## 0. 요약 (두괄식)
 
@@ -14,11 +14,11 @@
 | # | 내용 | 왜 중요한가 |
 |---|---|---|
 | 1 | 기대값의 출처는 "지금 사이트가 실제로 내는 결과"다. 테스트를 올리기 전에 만들고, 올리는 중에는 **수정 금지**다. | 테스트를 고치면 "깨진 것"이 "정상"으로 둔갑해 현대화가 검증되지 않는다. 테스트가 깨지면 코드를 고친다. |
-| 2 | 판 4개(Python·Django·Wagtail·Pillow)는 서로 묶여 있어 **한 패키지만 따로 올릴 수 없다.** 그래서 새 가상환경에서 **짝이 맞는 묶음 단위로, Wagtail 릴리스를 하나씩** 올린다(공식 문서 권고, 13절). 매 단계가 같은 테스트로 통과해야 다음으로 간다. | Wagtail 2.16이 Pillow를 10 미만으로 묶고, Pillow 9.5에는 Python 3.12용 설치 파일이 없다. 한 번에 올리면 깨진 지점을 특정하기 어렵다. |
+| 2 | 판 4개(Python·Django·Wagtail·Pillow)는 서로 묶여 있어 **한 패키지만 따로 올릴 수 없다.** 그래서 새 가상환경에서 **짝이 맞는 묶음 단위로, Wagtail 릴리스를 하나씩** 올린다(공식 문서 권고, 13절). 매 단계가 같은 테스트로 통과해야 다음으로 간다. | 시험 이관(복사본)에서 2.16 → 8.1을 한 번에 올리자 `migrate`가 권한 이름 충돌 4건으로 실패했다(`notes/problems.md` ISS-08). 한 번에 올리면 깨진 지점을 특정하기 어렵다. (참고: 이 환경에서 Pillow 9.5.0은 Python 3.12용 설치 파일로 설치됐다. 「3.12용 설치 파일이 없다」는 말은 실측과 다르다.) |
 | 3 | 완료 조건은 4개다: 목표 판 동작 / 유저 기능 동일 / API 응답·DB 데이터 동일 / 기준점·결과 커밋. 하나라도 거짓이면 미완료다. | "돌아간다"만으로는 끝이 아니다. |
 | 4 | **범위는 유저 화면(`/`)과 외부 연동 API(`/api/v2/`)만이다.** `/admin/`은 범위 밖이다. | 범위가 새면 끝이 없다. |
 | 5 | 현재 코드는 `SECRET_KEY`·Google 지도 키가 `settings/base.py`에 하드코딩돼 있다(원본 공개 값). 로컬 실습용이며 운영 전에는 교체한다. | 이미 GitHub 공개 레포에 올라갔다. 새 비밀값은 절대 커밋하지 않는다. |
-| 6 | 화면 JS(jQuery 1.12.4, bootstrap.js 3.3.7, IE8 shim)와 FontAwesome 글꼴 아이콘은 **지원이 끝난 자산**이다. 모바일 메뉴(≡)가 여기에 기대고 있어 교체 시 화면 회귀 위험이 가장 크다. | 판 올리기와 별개 작업인지, 같이 할지 결정이 필요하다(→ 9절 질문 Q3). |
+| 6 | 화면 JS(jQuery 1.12.4, bootstrap.js 3.3.7, IE8 shim)와 FontAwesome 글꼴 아이콘은 **지원이 끝난 자산**이다. 모바일 메뉴(≡)가 여기에 기대고 있어 교체 시 화면 회귀 위험이 가장 크다. | 판 올리기와 **분리**하기로 했다(→ 12절 Q3). 푸터 아이콘 CSS만 프로젝트에 직접 포함한다. |
 | 7 | 현재 판의 기준은 상위 폴더의 `..\setup\lock-2022.txt`(2022-04-11 원본 설치 목록 38개)다. 실측으로 `.venv`와 일치함을 확인했다. 이 파일에는 `setuptools==81.0.0`이 있어야 2022 원본 서버가 뜬다는 주석이 있다. | 목표 판 설치 시 이 setuptools 의존이 어떻게 달라지는지 P4에서 확인한다. |
 
 ## 2. 시스템 맥락 (2026-12-15 실측)
@@ -37,10 +37,20 @@
 
 **실행 환경 규칙**
 - 기본 `python`은 3.15라서 **목표 판과 맞지 않는다.** 항상 `py -3.12` 또는 가상환경의 python을 명시해 쓴다.
-- 현재 판 환경은 `.venv`(3.10, 읽기 전용 기준), 목표 판 환경은 새 폴더 `.venv-target`에 만든다. `.gitignore`의 `.venv*/`가 둘 다 무시한다.
+- 환경은 둘이다. **현재 판 `.venv`**(3.10, 읽기 전용 기준 — 기준값 생성·P2·현재 판 검증에 쓴다), **목표 판 `.venv-target`**(3.12, 새로 만든다 — 올린 뒤 검증에 쓴다). `.gitignore`의 `.venv*/`가 둘 다 무시한다. 「앱 Python」은 작업 단계에 따라 이 둘 중 하나다(2026-12-15 사용자 확정 + 두 환경 구분).
 - Docker가 없으므로 Dockerfile·docker-compose 기반 검증은 하지 않는다. 로컬 SQLite로 검증한다.
-- 개발 서버: `DJANGO_SETTINGS_MODULE=bakerydemo.settings.dev`, `127.0.0.1:8000`.
+- 설정 모듈은 `bakerydemo.settings.dev`가 기본이다(`manage.py:11`). 환경변수를 따로 줄 필요가 없다.
 - 장시간 명령은 백그라운드로 돌리고, **자신이 시작한 프로세스만** 종료한다.
+
+| 하는 일 | 현재 판 | 목표 판 |
+|---|---|---|
+| 앱 Python | `.\.venv\Scripts\python.exe` | `.\.venv-target\Scripts\python.exe` |
+| 개발 서버 | `.\.venv\Scripts\python.exe manage.py runserver 8040` | `.\.venv-target\Scripts\python.exe manage.py runserver 8040` |
+| 테스트 | `.\.venv\Scripts\python.exe manage.py test` | `.\.venv-target\Scripts\python.exe manage.py test` |
+
+- 서버 포트는 **8040**이다(2026-12-15 사용자 확정, 이전 8000 대체). 주의(추측): DB의 Site가 `127.0.0.1:8000`이라서 API의 `detail_url`·`html_url`·사이트맵 `<loc>`이 8040 서버에서는 8000과 다르게 나올 수 있다. 기대값은 테스트가 호스트를 고정해(`HTTP_HOST`) 만들고, 포트가 다른 실행 결과와 비교하지 않는다. P2에서 실측해 확정한다.
+- 서버는 원본 `bakerydemodb`를 읽는다. 사람이 브라우저로 검색·문의 화면을 쓰면 원본 DB에 기록이 남으므로(9절 금지) 복사본 DB로 띄우거나 그 화면을 쓰지 않는다.
+- `manage.py test`는 별도 테스트 DB를 만들어 원본에 쓰지 않는다.
 
 ## 3. 현황
 
@@ -80,8 +90,8 @@
 
 | 단계 | 내용 | 산출물 | 통과 기준 |
 |---|---|---|---|
-| P0 | 환경·범위 확정, 질문 해소 | 이 문서 확정 | 9절 질문 답변 완료 |
-| P1 | 기능 명세 체크리스트 + 기능 ID 부여 | `docs/spec/features.md` | 모든 유저 기능·API에 ID |
+| P0 | 환경·범위 확정, 질문 해소 | 이 문서 확정 | 12절 질문 답변 완료 |
+| P1 | 기능 명세 체크리스트 + 기능 ID 부여 | `docs/spec/FEATURE_CHECKLIST.md`(초안 작성됨, 73개) | 모든 유저 기능·API에 ID |
 | P2 | 현재 판에서 기능 테스트 작성, 기대값을 현재 결과로 고정 | `tests/` | 현재 판에서 전부 통과 |
 | P3 | 기준점 커밋 + DB 복사 + 판 목록 기록 | 태그 `baseline-2022`, `backup/` | 커밋 존재, DB 해시 기록 |
 | P4 | `.venv-target`에서 릴리스를 하나씩 올리며 코드 수정, 단계마다 테스트 반복 | 단계별 커밋과 중간 기준점 태그 `step-N` | 단계마다 전부 통과 |
@@ -102,17 +112,21 @@ bakerydemo/                      # 저장소 루트 (C:\Users\klse3\Desktop\lab\
 ├─ manage.py
 ├─ requirements/                 # 현재 판 (base.txt, production.txt)
 ├─ bakerydemo/                   # Django 프로젝트 (앱: base blog breads locations search, settings, templates, static)
-├─ notes/                        # ★ 내가 적는 정의·메모
-│  └─ request.md                 #   요청: 목표 판과 유지할 기능 (작성됨)
-├─ tests/                        # ★ 테스트 (아래 8절)
-│  ├─ conftest.py                #   공통 픽스처·헬퍼 (데이터 생성, 설정, 검증)
-│  ├─ features.yaml              #   기능 ID ↔ 테스트 ID 다대다 매핑 (단일 원본)
+├─ notes/                        # 내가 적는 정의·메모 (그냥 쓴다, request.md만 예외)
+│  ├─ request.md                 #   요청: 목표 판과 유지할 기능 8가지 (사용자 작성, 고치지 않는다)
+│  ├─ keep.md                    #   유지할 기능 55개 + 정답 데이터셋(현재 사이트 실측값)
+│  ├─ gap.md                     #   차이 분석: 막는 것 B1–B10 · 깨질 기능 R1–R5
+│  └─ problems.md                #   문제 기록 ISS-01~11(묶음 A·B·C)
+├─ tests/                        # ★ 테스트 (아래 8절, 테스트 도구: Django 기본 `manage.py test`)
+│  ├─ helpers.py                 #   공통 픽스처·헬퍼 (데이터 생성, 설정, 검증). pytest 용어 `conftest.py`는 쓰지 않는다
+│  ├─ features.yaml              #   기능 ID ↔ 테스트 ID 다대다 매핑 (단일 원본, 형식은 8절 7번 참고)
 │  ├─ func/                      #   FUNC: 기능 테스트
 │  ├─ api/                       #   INT : 외부 연동 API 테스트
 │  ├─ reg/                       #   REG : 회귀(올림 전후 비교)
-│  └─ snapshots/                 #   기대값(현재 사이트의 실제 출력). 올리는 중 수정 금지
-├─ docs/                         # ★ 문서 (아래 7절)
-│  ├─ spec/features.md           #   기능 명세 체크리스트
+│  └─ expected/                  #   기대값(현재 사이트의 실제 출력). 고치지 않는다
+├─ docs/                         # 문서 (아래 7절)
+│  ├─ references.md              #   단계별 공식 문서·MCP 조사 (작성됨)
+│  ├─ spec/FEATURE_CHECKLIST.md  #   기능 체크리스트 73개 (초안 작성됨, P1 산출물)
 │  ├─ glossary.md                #   승인된 용어 사전 (DOMAIN, TYPE)
 │  ├─ decisions/                 #   ADR-NNN-제목.md (결정 기록)
 │  ├─ reports/                   #   단계별 보고서 (YYYY-MM-DD_Pn_제목.md)
@@ -137,15 +151,14 @@ bakerydemo/                      # 저장소 루트 (C:\Users\klse3\Desktop\lab\
 - 실패한 테스트·검증은 출력과 함께 그대로 보고한다. 통과했다고 단정하려면 실행 증거가 있어야 한다.
 - 되돌리기 어렵거나 외부에 공개되는 작업(push, 삭제, 덮어쓰기)은 실행 전에 확인한다. 한 번의 승인이 다른 작업으로 이어지지 않는다.
 
-**보고 형식** (스킬·서브에이전트·단계 보고 공통. 출처: `lab/module/app/CLAUDE.md`를 이 프로젝트에 맞게 옮김)
+**보고 형식** (스킬·서브에이전트·단계 보고 공통. 2026-12-15 사용자 확정, 이전의 「읽을 곳」 항목은 뺐다. 채팅 응답 형식은 위 「단계적 설명 출력」을 따른다)
 1. 결론 한 줄
-2. 표 하나: 구분 | 항목 | 결과 | 근거(파일:줄 또는 명령 출력)
-3. 읽을 곳: 이번에 바꾼 기록·파일과 그 안의 절 — 사람은 여기를 읽고 판단한다
-4. 사람이 판단할 것: 정하거나 직접 확인할 것 1~3줄, 마음에 들지 않을 때 다시 요청하는 말 한 줄
+2. 근거가 있는 표: 구분 | 항목 | 결과 | 근거(파일:줄 또는 명령 출력)
+3. 내가 판단할 것: 정하거나 직접 확인할 것 1~3줄, 마음에 들지 않을 때 다시 요청하는 말 한 줄
 
-- 테스트 결과는 실행 명령의 출력에서만 옮기고, 출력의 요약 줄(예: `71 passed, 0 failed`)을 그대로 붙인다. 기능은 번호가 아니라 **기능 이름**으로 말한다(ID는 병기).
-- `[범위]` 점검: 기준점 태그 뒤로 `tests/`·`tests/snapshots/`가 바뀌지 않았는지, 바뀐 앱 파일이 확정한 「수정 파일」 안에만 있는지를 `git diff <태그>`로 확인한 결과를 보고한다.
-- 직접 확인하지 못한 것은 「추측」이라고 쓴다.
+- 테스트 결과는 실행 명령의 출력에서만 옮기고, 출력의 요약 줄(예: `Ran 71 tests … OK`)을 그대로 붙인다. 기능은 번호가 아니라 **기능 이름**으로 말한다(ID는 병기).
+- `[범위]` 점검: 기준점 태그 뒤로 `tests/expected/`가 바뀌지 않았는지, 바뀐 앱 파일이 확정한 「수정 파일」 안에만 있는지를 `git diff <태그>`로 확인한 결과를 보고한다.
+- **직접 확인하지 못한 것은 「추측」이라고 쓴다.**
 
 **md 파일 작성 체계**
 - 한국어, 두괄식. 첫 단락에 결론, 필요하면 표로 정리한다.
@@ -156,17 +169,17 @@ bakerydemo/                      # 저장소 루트 (C:\Users\klse3\Desktop\lab\
 
 ## 8. 테스트 설계 지침
 
-1. 코드베이스의 기능 명세 체크리스트(`docs/spec/features.md`)를 기준으로 **기능마다 고유 ID**를 부여한다. 테스트는 이 ID에 매핑한다.
+1. 기능 명세 체크리스트(`docs/spec/FEATURE_CHECKLIST.md`, 정답 데이터셋 원본은 `notes/keep.md`)를 기준으로 **기능마다 고유 ID**를 부여한다. 테스트는 이 ID에 매핑한다.
 2. 기능 중심 테스트는 **Given–When–Then**(입력 데이터 → 동작 실행 → 결과) 구조로 쓴다. 내부 구현이 아니라 **외부에서 관측되는 동작·결과**(HTTP 응답, 화면 내용, JSON)로 검증한다.
-3. 데이터 생성·환경 설정·결과 검증은 `conftest.py` 등에 **공통화**하고 중복 구현을 피한다.
-4. 같은 기능의 케이스 확장은 **파라미터화 테스트**로 한다. 입력과 기대 결과만 추가한다.
+3. 데이터 생성·환경 설정·결과 검증은 `tests/helpers.py` 등에 **공통화**하고 중복 구현을 피한다.
+4. 같은 기능의 케이스 확장은 **파라미터화 테스트**(`subTest`)로 한다. 입력과 기대 결과만 추가한다.
 5. 기능·소스·테스트의 의존 관계를 `features.yaml`로 관리해 **영향 범위 테스트만 선별 실행**하고, 최종 통합에서만 전체 회귀를 돌린다.
-6. 기대값(스냅샷)은 **현재 판에서 생성**하고 올리는 중에는 수정하지 않는다. 기대값 변경이 필요해 보이면 멈추고 사용자에게 묻는다.
-7. 테스트 도구: 미정(→ Q6). 결정되면 ADR로 기록한다.
+6. 기대값은 **현재 판에서 생성**해 `tests/expected/`에 두고 올리는 중에는 수정하지 않는다. 기대값 변경이 필요해 보이면 멈추고 사용자에게 묻는다.
+7. 테스트 도구: **Django 기본 `manage.py test` + `subTest`**(2026-12-15 확정, Q6 해소). 의존성을 더하지 않는다. 그래서 `features.yaml`은 PyYAML이 없어(`..\setup\lock-2022.txt`에 없음) 설치 승인을 받거나 JSON으로 바꿔야 한다(결정 필요 — `docs/spec/FEATURE_CHECKLIST.md` 11절).
 
 **테스트 표준** (테스트를 만들 때마다 이 절을 따른다. 같은 체크리스트로 누가 만들어도 개수와 형식이 같아지게 하는 규칙)
 1. **순서**: 테스트 본문을 Given(데이터) → When(화면·API 요청) → Then(보이는 결과) 주석으로 나눈다.
-2. **데이터**: 공통 헬퍼(`tests/conftest.py`)를 먼저 쓴다. 같은 일을 하는 도우미를 새로 만들지 않는다.
+2. **데이터**: 공통 헬퍼(`tests/helpers.py`)를 먼저 쓴다. 같은 일을 하는 도우미를 새로 만들지 않는다.
 3. **확인 대상**: 사용자가 보는 결과(화면 글자, 응답 JSON의 항목 이름과 값, 저장된 페이지·이미지 수)만 확인한다. 구현(쿼리 모양, 함수 이름)은 확인하지 않는다.
 4. **늘리는 법**: `notes/keep.md`의 「정답 데이터셋」 한 줄(입력 → 정답)이 파라미터화 한 행이 된다. 한 줄을 테스트 함수 하나로 따로 만들지도, 줄을 합치지도 않는다.
 5. **이름표**: 테스트 바로 위 주석 한 줄에 기능 이름과 ID를 붙인다. 꼴의 기준:
@@ -191,7 +204,8 @@ bakerydemo/                      # 저장소 루트 (C:\Users\klse3\Desktop\lab\
 - 기능·테스트를 추가·변경·삭제하면 매핑을 같이 갱신한다. `tools/check_ids.py`가 중복·형식 위반·누락·끊어진 참조를 자동 검출하고, 위반 시 실패한다.
 
 **금지**
-- 올리는 중 테스트·스냅샷 수정, 테스트 삭제·`skip`·`xfail`로 실패 숨기기.
+- 올리는 중 테스트·기대값(`tests/expected/`) 수정, 테스트 삭제·`skip`·`xfail`로 실패 숨기기. **명령으로 기대값 파일을 쓰는 길**(리다이렉트 `>`·`Out-File`·`Set-Content`·`tee`·`cp`·`mv` 등)도 같다.
+- **목표 판으로 한 번에 올리기**(단계 건너뛰기). 릴리스를 하나씩 올린다(5절, 2026-12-15 확인).
 - `.venv`(현재 판) 변경, 사용자 승인 없는 `git push --force`·`reset --hard`·기존 DB 덮어쓰기.
 - 비밀값 커밋, `.env`·`bakerydemodb`·`backup/` 커밋.
 - **원본 `bakerydemodb`에 쓰기**(검색 요청은 검색어를 기록하고, 문의 전송은 제출을 저장한다). 조사·테스트는 복사본 DB나 테스트 DB에서 하고, 원본에 쓴 것이 있으면 바로 보고한다.
@@ -213,11 +227,19 @@ bakerydemo/                      # 저장소 루트 (C:\Users\klse3\Desktop\lab\
 - 이 파일의 규칙(보고 형식, ID 규칙, 테스트 표준, 공통 규칙)은 스킬에 다시 옮겨 적지 않고 「CLAUDE.md의 … 을 따른다」고 가리킨다. **규칙은 한 곳에만 둔다.**
 - 스킬이 일을 마치면 7절의 보고 형식으로 보고한다.
 
+**설치한 스킬 (2026-12-15, `..\..\module\app\.claude\skills\`에서 이 저장소에 맞게 옮김)**
+
+| 단계 | 스킬 | 경로 |
+|---|---|---|
+| P1~P2 기능 명세·테스트 | feature-tests | `.claude/skills/feature-tests/SKILL.md` |
+| P4 실패 원인 분석(코드는 고치지 않음) | analyze-cause | `.claude/skills/analyze-cause/SKILL.md` |
+| P4 판 올리기(승인한 수정 파일만) | fix-issue | `.claude/skills/fix-issue/SKILL.md` |
+| P4~P5 리뷰(다른 눈, 파일은 고치지 않음) | review-diff | `.claude/skills/review-diff/SKILL.md` |
+
 **쓸 스킬 후보** (아직 설치하지 않음 → Q7)
 
 | 단계 | 스킬 | 경로 |
 |---|---|---|
-| P1~P2 기능 명세·테스트 | feature-tests (새로 설계) | `.claude/skills/feature-tests/SKILL.md` |
 | P4 판 올리기 | upgrade-wagtail (키트 제공) | `..\optional-skills\upgrade-wagtail` |
 | P4 실패 원인 진단 | diagnosing-bugs (키트 제공) | `..\optional-skills\diagnosing-bugs` |
 | P5 리뷰 | code-review (키트 제공) | `..\optional-skills\code-review` |
@@ -237,7 +259,8 @@ bakerydemo/                      # 저장소 루트 (C:\Users\klse3\Desktop\lab\
   - 분석 보고에 적을 것: 원인 / 추천 방법과 이유 / 수정 파일 / 건드리지 않을 파일 / 함께 영향받는 화면 / 영향 요약(한 문장).
 - plan mode는 파일 여럿을 고치는 큰 수정(예: 의존성 일괄 교체)에서만 쓴다. 기능 명세·테스트 작성은 계획 승인 없이 바로 하되, 파일을 쓸 때 사용자가 쓰기 확인 창에서 본다.
 - 고칠 때는 원인에 직접 관련된 코드만, **어떤 입력에도 맞는 일반적인 코드**로 고친다. 테스트 데이터 값에 맞춘 분기·상수는 테스트를 속이는 것이다.
-- **테스트·기대값 고정**: 기준점 커밋 뒤에는 `tests/`와 `tests/snapshots/`를 고치지 않는다(예외: 사용자가 명시적으로 허용한 경우).
+- **테스트·기대값 고정**: 기준점 커밋 뒤에는 `tests/expected/`를 고치지 않는다. **테스트가 실패하면 테스트와 기대값은 그대로 두고 멈춘** 뒤 실패 출력과 함께 보고한다(예외: 사용자가 명시적으로 허용한 경우).
+- **올리는 방식**: 릴리스를 하나씩 올린다. 사용자가 「한 번에 올린다」고 했으나 시험 이관에서 `migrate`가 실패한 근거(ISS-08)를 보이고 확인받아 **단계별 유지**로 확정했다(2026-12-15).
 - **커밋·태그는 사용자가 한다.** 요청받지 않으면 `git commit` · `git tag` · `git push`를 하지 않는다.
 - **선별 실행**: 바뀐 파일을 `notes/FEATURE_MAP.md`에서 찾아 그 기능의 테스트만 먼저 돌린다. 바뀐 파일이 매핑에 없거나 「공용」(모든 화면이 쓰는 파일: 베이스 템플릿, settings, urls 등)이면 전부 돌린다. 끝에는 늘 전체 회귀를 돌린다.
 - **매핑 유지**: 수정이 생길 때마다 기능 ↔ 코드 ↔ 테스트 매핑을 `notes/FEATURE_MAP.md`에 갱신한다. `tools/check_ids.py`가 매핑과 테스트 주석의 어긋남을 잡는다.
@@ -248,24 +271,29 @@ bakerydemo/                      # 저장소 루트 (C:\Users\klse3\Desktop\lab\
 
 | 폴더 | 역할 | Claude 권한 |
 |---|---|---|
-| `notes/` | 사용자가 적는 정의·메모(`request.md`, `keep.md`, `FEATURE_MAP.md`) | `request.md`는 고치지 않는다. 나머지는 사용자 확인 후 쓴다 |
-| `tests/` | 테스트·기대값 | 테스트 스킬이 쓴다. 기준점 커밋 뒤 수정 금지 |
+| `notes/` | 정의·메모(`request.md`, `keep.md`, `gap.md`, `problems.md`, `FEATURE_MAP.md`) | **그냥 쓴다**(2026-12-15 확정). 예외: `request.md`는 사용자가 쓴 요청서라 고치지 않는다 |
+| `tests/expected/` | 기대값(현재 사이트의 실제 출력) | **고치지 않는다** |
+| `tests/` (expected 밖) | 테스트 코드·헬퍼 | 테스트 스킬이 쓴다. 실패해도 고치지 않고 멈춘다(11절 「테스트·기대값 고정」) |
 | `tools/` | 하네스 스크립트(`check_ids.py` 등) | 만들 때만 쓰고, 이후 사용자 확인 없이 고치지 않는다 |
-| `bakerydemo/` · `requirements/` | 앱 코드·의존성 | 규칙을 두지 않는다(고칠 때마다 묻는다). 확정한 수정 파일만 잠시 허용 |
+| `requirements/` | 의존성 고정 | **묻고 고친다**(2026-12-15 확정) |
+| `bakerydemo/` | 앱 코드 | 고칠 때마다 묻는다. 확정한 수정 파일만 잠시 허용 |
 | `docs/` | 보고서·ADR·질문 로그 | 묻지 않고 쓴다(비밀값 금지) |
-| `.claude/` | 스킬·권한 설정 | 쓸 때마다 사람이 확인한다 |
+| `.claude/` | 스킬·권한 설정 | **묻고 고친다**(2026-12-15 확정) |
 | `.venv/` · `backup/` | 기준 환경·기준 DB | 쓰지 않는다(읽기 전용) |
 
 **묻지 않고 실행해도 되는 명령** (읽기·검증용, 한 줄에 하나씩. `;`·`&&`로 이어 붙이지 않고 `cd`도 붙이지 않는다)
 
 | 하는 일 | 명령 (Windows PowerShell) |
 |---|---|
-| Django 점검 | `.\.venv\Scripts\python.exe manage.py check` |
+| Django 점검 | `.\.venv\Scripts\python.exe manage.py check` (목표 판은 `.\.venv-target\...`) |
+| 마이그레이션 점검 | `.\.venv\Scripts\python.exe manage.py makemigrations --check --dry-run` (**주의**: 현재 판에서 이미 종료 코드 1 — `blog/0004`가 밀려 있다. 통과 조건이 아니라 「변경 목록 확인」용이다) |
+| 테스트 실행 | `.\.venv\Scripts\python.exe manage.py test` (목표 판은 `.\.venv-target\...`) |
 | 설치된 판 목록 | `uv pip list --python .\.venv-target\Scripts\python.exe` |
-| 테스트 실행 | 도구 확정(Q6) 후 기입 |
 | git 조회 | `git status` · `git diff` · `git log` · `git show` |
 
-- 데이터를 지우거나 덮어쓰는 명령(`flush`, DB 복원), 설치(`pip`, `uv pip install`), `git push`는 검사 명령이 아니다. 실행 전에 사용자에게 묻는다.
+- **할 때마다 묻는다**: 패키지 설치(`pip install` · `uv pip install` · `..\setup\kituv.py`), 가상환경 만들기(`uv venv` · `py -3.12 -m venv`).
+- **막는다**(실행하지 않는다): `git commit` · `git tag` · `git push` · `git reset --hard` · `git clean`. 커밋·태그·push는 사용자가 한다(권한 파일 `.claude/settings.json`이 deny로 막는다).
+- 데이터를 지우거나 덮어쓰는 명령(`flush`, DB 복원)은 검사 명령이 아니다. 실행 전에 사용자에게 묻는다.
 
 ## 12. 현재 열려 있는 질문 (P0에서 해소)
 
@@ -273,10 +301,10 @@ bakerydemo/                      # 저장소 루트 (C:\Users\klse3\Desktop\lab\
 |---|---|---|
 | ~~Q1~~ | ~~`setup\lock-2022.txt`는 어디에?~~ → **해소**: `..\setup\lock-2022.txt`(상위 `modernize/setup/`)에 있고 `.venv`와 일치한다. | — |
 | ~~Q2~~ | ~~Wagtail 8.1이 실재하고 Django 6·Python 3.12와 맞는가?~~ → **해소(2026-12-15)**: 8.1은 2026-11-02 출시, Django 5.2·6.0·6.1 / Python 3.11–3.15 지원(공식 Upgrading 표). 목표는 Django 6.1로 정했다. 남은 일: P0에서 PyPI에서 실제 설치 가능한지 확인 | — |
-| Q3 | 프런트 자산(jQuery·bootstrap.js·FontAwesome 글꼴) 교체를 이번 범위에 넣나, 판 올리기와 분리하나? | 분리. 먼저 판을 올리고 화면 동일성을 확인한다 |
+| ~~Q3~~ | ~~프런트 자산(jQuery·bootstrap.js·FontAwesome 글꼴) 교체를 이번 범위에 넣나?~~ → **해소(2026-12-15)**: 분리한다. 푸터 아이콘 CSS만 프로젝트에 직접 포함한다(`notes/gap.md` 6절) | — |
 | Q4 | 이미지·미디어(`bakerydemo/media/`)는 git 무시 상태다. 기준점에 DB만 복사하나, 미디어도 복사하나? | DB와 미디어 모두 `backup/`에 복사 |
 | Q5 | 완료 판정의 "화면이 원본과 같다"를 HTML 비교로 하나, 스크린샷 비교로 하나? | HTML 텍스트·구조 비교(자동화 쉬움), 모바일 메뉴만 수동 확인 |
-| Q6 | 테스트 도구는? lab은 Django 기본(`manage.py test` + `subTest`)을 쓴다. pytest는 파라미터화가 편하지만 의존성이 하나 늘고, 올리는 중 호환 문제가 생길 수 있다. | Django 기본 테스트 + `subTest` (의존성 추가 없음, lab과 동일) |
+| ~~Q6~~ | ~~테스트 도구는?~~ → **해소(2026-12-15)**: Django 기본 `manage.py test` + `subTest`(사용자가 실행 명령으로 확정). 남은 일: `features.yaml`의 PyYAML 문제(8절 7번) | — |
 | Q7 | 10절의 키트 스킬(upgrade-wagtail, diagnosing-bugs, code-review)을 어느 것까지 설치할까? | upgrade-wagtail만 먼저. 나머지는 필요할 때 |
 | Q8 | Wagtail 공식 에이전트 스킬(`wagtail/agent-skills`, `wagtail-upgrade` 포함)을 도입할까? | **결정(2026-12-15)**: 저장소의 설치 안내와 스킬 내용을 읽고 키트의 `upgrade-wagtail`과 비교한 뒤 결정한다 |
 
@@ -285,6 +313,10 @@ bakerydemo/                      # 저장소 루트 (C:\Users\klse3\Desktop\lab\
 **시험 이관 결정 기록 (2026-12-15, `notes/gap.md` 6절)**: ① 단계별 이관(한 번에 하면 `migrate`가 권한 이름 충돌 4건으로 실패함이 확인됨) ② 검색·검색어 기록의 기대값은 기존 값 고정(`bread` 6건, 검색어 3건) ③ 푸터 아이콘 CSS는 프로젝트에 직접 포함하고 판 올리기와 분리, `wagtailfontawesome`는 쓰지 않음 ④ 옛 마이그레이션은 `wagtail.core.X` → `wagtail.X` import 경로 치환만 허용(다른 변경 금지, 기본값으로 정한 것이라 이의 시 변경) ⑤ 화·목 영업 상태 버그(`TUE`·`THU` 비교)는 현재 동작 그대로 고정하고 올리는 중에 고치지 않음.
 
 **막는 것 10개(B1–B10)와 깨질 수 있는 기능(R1–R5)은 `notes/gap.md`가 근거다.** 단계 P4의 수정 대상은 이 목록에서 정한다.
+
+**CLAUDE.md 재점검 결정 기록 (2026-12-15)**: 사용자가 다섯 가지를 확정했고, 충돌한 곳은 질문해 추천대로 정했다. ① 목표 Wagtail 8.1 · Django 6(6.1) · Python 3.12, 지킬 것은 `notes/request.md` ② 실행 명령: 앱 Python은 `.\.venv\Scripts\python.exe`(현재 판)·`.\.venv-target\Scripts\python.exe`(목표 판) **두 환경 구분**, 서버 `runserver 8040`, 테스트 `manage.py test` ③ 폴더 규칙: `notes/`는 그냥 쓰되 `request.md`만 예외, `tests/expected/`는 고치지 않음, `requirements/`·`.claude/`는 묻고 고침 ④ 공통 규칙: 「한 번에 올린다」는 **단계별 유지**로 확정(ISS-08 근거), 테스트 실패 시 테스트·기대값을 두고 멈춤, 커밋·태그는 사용자 ⑤ 보고 형식: 결론 한 줄 · 근거 표 · 내가 판단할 것 · 「추측」(단계·스킬 보고만 교체, 채팅 응답 형식 유지). 이 점검에서 바로잡은 것: 「Pillow 9.5에 Python 3.12용 설치 파일이 없다」(실측과 다름), 기능 명세 경로 `features.md` → `FEATURE_CHECKLIST.md`, `snapshots/` → `expected/`, `conftest.py` → `helpers.py`(Django 기본 테스트라 pytest 용어를 쓰지 않음).
+
+**문제 기록 결정 (2026-12-15, `notes/problems.md` 5절)**: 문제 11개(ISS-01~11)를 묶음(A 앱 시작 · B 이관 · C 푸터 아이콘) 단위로 올린다. B9(운영 설정)·B10(Python·Docker 고정)은 범위 밖으로 확정해 별도 과제로 남긴다. `modeladmin` 관리 메뉴 그룹은 다시 만들지 않고 뺀다. 검색 파라미터는 `q`다(요청 문구의 `?query=`는 무시된다, `search/views.py:15`).
 
 ## 13. 워크플로우 참조 (공식 문서 · 도구)
 

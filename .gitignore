@@ -26,3 +26,10 @@ node_modules/
 .claude/settings.local.json
 .ruff_cache/
 .pytest_cache/
+
+# 기준점 DB 복사본과 점검 산출물(해시만 docs에 기록한다. CLAUDE.md 6절 「backup/」)
+/backup/
+bakerydemodb*
+*.sqlite3
+*.db
+pip-audit*.json
