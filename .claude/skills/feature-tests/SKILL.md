@@ -38,4 +38,4 @@ disable-model-invocation: true
 
 - CLAUDE.md의 「보고 형식」을 따른다.
 - 기대값은 `tests/expected/`에 두고 이후 고치지 않는다.
-- 커밋과 기준점 태그는 사람이 한다. 하지 않는다.
+- 커밋·push는 CLAUDE.md 「공통 작업 규칙」대로 사람에게 먼저 묻고 승인받아 한다. 기준점 태그는 사람이 한다. 하지 않는다.

@@ -98,7 +98,7 @@
 | P5 | 회귀 전체 실행, 완료 조건 4개 검증, 보고 | `docs/reports/` | 완료 조건 전부 참 |
 
 **P4 진행 방식** (공식 권고: Wagtail·Django 업그레이드 가이드, 13절)
-- 올릴 때마다 ① 현재 판의 deprecation 경고(`python -Wa`)를 먼저 해결 → ② 다음 릴리스 노트의 「Upgrade considerations」를 읽음 → ③ 호환 Django/Python 표 확인 → ④ DB 백업 → ⑤ 판 지정 후 설치·`makemigrations`·`migrate` → ⑥ 코드 수정 → ⑦ 테스트 통과 → ⑧ `step-N` 태그(커밋은 사용자가 한다).
+- 올릴 때마다 ① 현재 판의 deprecation 경고(`python -Wa`)를 먼저 해결 → ② 다음 릴리스 노트의 「Upgrade considerations」를 읽음 → ③ 호환 Django/Python 표 확인 → ④ DB 백업 → ⑤ 판 지정 후 설치·`makemigrations`·`migrate` → ⑥ 코드 수정 → ⑦ 테스트 통과 → ⑧ `step-N` 태그(태그는 사용자가 하고, 커밋은 승인받아 Claude가 한다).
 - Python·Django 올리기는 Wagtail 올리기와 **별도 단계**로 한다. 단계 경로(중간에 거칠 Wagtail·Django 판)는 P0에서 릴리스 노트와 호환 표를 읽어 정하고 사용자에게 확인받는다.
 - 실패하면 어느 단계의 어느 변경인지 특정해 보고한다. 테스트·기대값은 고치지 않는다.
 
@@ -244,7 +244,7 @@ bakerydemo/                      # 저장소 루트 (C:\Users\klse3\Desktop\lab\
 | P4 실패 원인 진단 | diagnosing-bugs (키트 제공) | `..\optional-skills\diagnosing-bugs` |
 | P5 리뷰 | code-review (키트 제공) | `..\optional-skills\code-review` |
 
-- 키트 제공 스킬은 `..\optional-skills\install.md`의 규칙대로 **복사 명령**으로 설치한다(고정본은 고치지 않고, 파일을 다시 쓰지 않고, 커밋은 사용자가 한다).
+- 키트 제공 스킬은 `..\optional-skills\install.md`의 규칙대로 **복사 명령**으로 설치한다(고정본은 고치지 않고, 파일을 다시 쓰지 않고, 커밋은 승인받아 한다).
 - 키트의 오픈 소스 `code-review`는 용어집·설계 결정 기록·이슈 트래커가 없으니 만들지 말고 건너뛴다. 스펙은 `notes/request.md`, 기준점은 `baseline-2022` 태그다.
 
 ## 11. 공통 작업 규칙
@@ -261,7 +261,7 @@ bakerydemo/                      # 저장소 루트 (C:\Users\klse3\Desktop\lab\
 - 고칠 때는 원인에 직접 관련된 코드만, **어떤 입력에도 맞는 일반적인 코드**로 고친다. 테스트 데이터 값에 맞춘 분기·상수는 테스트를 속이는 것이다.
 - **테스트·기대값 고정**: 기준점 커밋 뒤에는 `tests/expected/`를 고치지 않는다. **테스트가 실패하면 테스트와 기대값은 그대로 두고 멈춘** 뒤 실패 출력과 함께 보고한다(예외: 사용자가 명시적으로 허용한 경우).
 - **올리는 방식**: 릴리스를 하나씩 올린다. 사용자가 「한 번에 올린다」고 했으나 시험 이관에서 `migrate`가 실패한 근거(ISS-08)를 보이고 확인받아 **단계별 유지**로 확정했다(2026-12-15).
-- **커밋·태그는 사용자가 한다.** 요청받지 않으면 `git commit` · `git tag` · `git push`를 하지 않는다.
+- **커밋·push는 먼저 묻고, 사용자가 승인하면 Claude가 한다**(2026-12-15 사용자 확정, 이전의 「사용자가 한다」 개정). 승인은 그 한 번의 커밋·push에만 쓴다. 올릴 파일 목록(`git add`한 파일)과 커밋 메시지를 보여 주고 묻는다. **태그(`git tag`)는 계속 사용자가 한다.**
 - **선별 실행**: 바뀐 파일을 `notes/FEATURE_MAP.md`에서 찾아 그 기능의 테스트만 먼저 돌린다. 바뀐 파일이 매핑에 없거나 「공용」(모든 화면이 쓰는 파일: 베이스 템플릿, settings, urls 등)이면 전부 돌린다. 끝에는 늘 전체 회귀를 돌린다.
 - **매핑 유지**: 수정이 생길 때마다 기능 ↔ 코드 ↔ 테스트 매핑을 `notes/FEATURE_MAP.md`에 갱신한다. `tools/check_ids.py`가 매핑과 테스트 주석의 어긋남을 잡는다.
 - 이 폴더 밖에 파일을 만들지 않는다. 임시 확인은 스크래치 폴더나 기존 출력으로 한다.
@@ -292,7 +292,8 @@ bakerydemo/                      # 저장소 루트 (C:\Users\klse3\Desktop\lab\
 | git 조회 | `git status` · `git diff` · `git log` · `git show` |
 
 - **할 때마다 묻는다**: 패키지 설치(`pip install` · `uv pip install` · `..\setup\kituv.py`), 가상환경 만들기(`uv venv` · `py -3.12 -m venv`).
-- **막는다**(실행하지 않는다): `git commit` · `git tag` · `git push` · `git reset --hard` · `git clean`. 커밋·태그·push는 사용자가 한다(권한 파일 `.claude/settings.json`이 deny로 막는다).
+- **막는다**(실행하지 않는다): `git tag` · `git reset --hard` · `git clean`과 기대값을 되돌릴 수 있는 git 명령(`checkout` · `restore` · `switch` · `stash` · `merge` · `pull` · `rebase` · `apply` · `am` · `cherry-pick`). 태그는 사용자가 한다(권한 파일 `.claude/settings.json`이 deny로 막는다).
+- **할 때마다 묻는다**에 `git commit` · `git push`도 든다(권한 파일의 ask). 승인 없이 하지 않는다.
 - 데이터를 지우거나 덮어쓰는 명령(`flush`, DB 복원)은 검사 명령이 아니다. 실행 전에 사용자에게 묻는다.
 
 ## 12. 현재 열려 있는 질문 (P0에서 해소)
@@ -315,6 +316,8 @@ bakerydemo/                      # 저장소 루트 (C:\Users\klse3\Desktop\lab\
 **막는 것 10개(B1–B10)와 깨질 수 있는 기능(R1–R5)은 `notes/gap.md`가 근거다.** 단계 P4의 수정 대상은 이 목록에서 정한다.
 
 **CLAUDE.md 재점검 결정 기록 (2026-12-15)**: 사용자가 다섯 가지를 확정했고, 충돌한 곳은 질문해 추천대로 정했다. ① 목표 Wagtail 8.1 · Django 6(6.1) · Python 3.12, 지킬 것은 `notes/request.md` ② 실행 명령: 앱 Python은 `.\.venv\Scripts\python.exe`(현재 판)·`.\.venv-target\Scripts\python.exe`(목표 판) **두 환경 구분**, 서버 `runserver 8040`, 테스트 `manage.py test` ③ 폴더 규칙: `notes/`는 그냥 쓰되 `request.md`만 예외, `tests/expected/`는 고치지 않음, `requirements/`·`.claude/`는 묻고 고침 ④ 공통 규칙: 「한 번에 올린다」는 **단계별 유지**로 확정(ISS-08 근거), 테스트 실패 시 테스트·기대값을 두고 멈춤, 커밋·태그는 사용자 ⑤ 보고 형식: 결론 한 줄 · 근거 표 · 내가 판단할 것 · 「추측」(단계·스킬 보고만 교체, 채팅 응답 형식 유지). 이 점검에서 바로잡은 것: 「Pillow 9.5에 Python 3.12용 설치 파일이 없다」(실측과 다름), 기능 명세 경로 `features.md` → `FEATURE_CHECKLIST.md`, `snapshots/` → `expected/`, `conftest.py` → `helpers.py`(Django 기본 테스트라 pytest 용어를 쓰지 않음).
+
+**커밋·push 결정 (2026-12-15)**: 사용자가 「커밋과 push는 항상 먼저 묻고, 승인하면 Claude가 써도 된다」고 확정했다. 위 「재점검 결정 기록」의 「커밋·태그는 사용자」는 이 결정으로 **커밋·push 부분이 바뀐 것**이다(태그는 그대로 사용자). 권한 파일은 `git commit`·`git push`를 deny에서 ask로 옮겼다.
 
 **문제 기록 결정 (2026-12-15, `notes/problems.md` 5절)**: 문제 11개(ISS-01~11)를 묶음(A 앱 시작 · B 이관 · C 푸터 아이콘) 단위로 올린다. B9(운영 설정)·B10(Python·Docker 고정)은 범위 밖으로 확정해 별도 과제로 남긴다. `modeladmin` 관리 메뉴 그룹은 다시 만들지 않고 뺀다. 검색 파라미터는 `q`다(요청 문구의 `?query=`는 무시된다, `search/views.py:15`).
 
