@@ -3,13 +3,13 @@
 지키는 것은 「옳은 동작」이 아니라 「지금(2022년 판) 동작」이다. 기대값은 원본이 실제로 낸 출력이다
 (`tests/expected/<이름>.json`, 올리는 중에는 고치지 않는다). CLAUDE.md 8절 「테스트 표준」을 따른다.
 
-기대값 수집 모드: 환경변수 BAKERY_CAPTURE=1 로 테스트를 돌리면 값을 비교하지 않고
-`@@CAPTURE<TAB>기능ID<TAB>케이스<TAB>값(JSON)` 줄을 출력한다(파일은 쓰지 않는다).
+기대값은 legacy-start에서 한 번만 수집했다. 실행할 때는 비교만 한다.
 """
 import contextlib
 import io
 import json
 import os
+import re
 import shutil
 import tempfile
 from datetime import datetime as real_datetime
@@ -21,7 +21,6 @@ from django.core.management import call_command
 from django.test import TestCase, override_settings
 
 EXPECTED_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'expected')
-CAPTURE = os.environ.get('BAKERY_CAPTURE') == '1'
 
 # 영업시간 확인용 고정 주(2019-03-04 월 ~ 03-10 일). 시각에 따라 바뀌는 값은 이 주로 고정한다.
 WEEKDAY_DATES = {
@@ -66,6 +65,7 @@ def load_example_data():
         call_command('load_initial_data')
 
 
+@override_settings(ALLOWED_HOSTS=['testserver', '127.0.0.1'], ROOT_URLCONF='tests.urls')
 class BakeryTestCase(TestCase):
     """예제 데이터가 든 테스트 DB + 클래스마다 새 임시 미디어 폴더. 원본 DB·미디어는 건드리지 않는다."""
 
@@ -102,13 +102,24 @@ class BakeryTestCase(TestCase):
                 self._expected_cache[path] = json.load(f)
         return self._expected_cache[path].get(feature, {})
 
+    def setUp(self):
+        super().setUp()
+        self.observed = {}
+
+    def tearDown(self):
+        # 화면에서 항목이 통째로 사라져 비교 반복문을 건너뛰어도 잡는다.
+        self.assertEqual(len(self.observed), 1, self.id())
+        for feature, seen in self.observed.items():
+            self.assertSetEqual(seen, set(self.expected(feature)), feature)
+        super().tearDown()
+
     def observe(self, feature, case, actual):
-        """화면에서 꺼낸 값(actual)이 원본이 낸 값과 같은지 확인한다. 수집 모드에서는 값을 출력만 한다."""
+        """원본에서 관찰한 값과 비교한다."""
         actual = json.loads(json.dumps(actual, ensure_ascii=False))
-        if CAPTURE:
-            print('@@CAPTURE\t%s\t%s\t%s' % (feature, case, json.dumps(actual, ensure_ascii=False)))
-            return
         with self.subTest(feature=feature, case=case):
+            seen = self.observed.setdefault(feature, set())
+            self.assertNotIn(case, seen)
+            seen.add(case)
             expected = self.expected(feature)
             self.assertIn(case, expected, '기대값에 없는 케이스: %s / %s' % (feature, case))
             self.assertEqual(expected[case], actual, '%s / %s' % (feature, case))
@@ -219,3 +230,25 @@ def media_image_size(url):
         return None
     with Image.open(path) as img:
         return [img.width, img.height]
+
+
+def words(root, selector):
+    return [norm(node.get_text(' ')) for node in root.select(selector)]
+
+
+def content(main):
+    return {
+        'text': norm(main.get_text(' ')),
+        'links': links_in(main),
+        'images': [bool(img.get('src')) for img in main.find_all('img')],
+        'headings': words(main, 'h1,h2,h3,h4'),
+    }
+
+
+def background_url(main):
+    match = re.search(r"""background-image:\s*url\(['"]?([^'")]+)""", str(main))
+    return match.group(1) if match else None
+
+
+def background(main):
+    return media_image_size(background_url(main))

@@ -1,0 +1,251 @@
+{
+  "F-BLOG-001": {
+    "/blog/": [
+      [
+        "The Great Icelandic Baking Show",
+        "Desserts with Benefits",
+        "Bread and Circuses",
+        "The Joy of (Baking) Soda",
+        "The Greatest Thing Since Sliced Bread",
+        "Tracking Wild Yeast"
+      ],
+      [
+        "March 21, 2019 by Lightnin' Hopkins",
+        "Feb. 24, 2019 by Olivia Ava",
+        "Feb. 14, 2019 by Olivia Ava",
+        "Feb. 8, 2019 by Lightnin' Hopkins, Roberta Johnson",
+        "Feb. 2, 2019 by Roberta Johnson, Lightnin' Hopkins",
+        "Jan. 12, 2019 by Roberta Johnson"
+      ]
+    ]
+  },
+  "F-BLOG-002": {
+    "The Great Icelandic Baking Show": [
+      "/blog/icelandic-baking/",
+      "The Great Icelandic Baking Show Nordic bread culture has existed in Denmark, Finland, Norway, and Sweden from prehistoric time through … March 21, 2019 by Lightnin' Hopkins",
+      true
+    ],
+    "Desserts with Benefits": [
+      "/blog/desserts-benefits/",
+      "Desserts with Benefits A Boston cream pie is a yellow butter cake that is filled with custard or … Feb. 24, 2019 by Olivia Ava",
+      true
+    ],
+    "Bread and Circuses": [
+      "/blog/bread-circuses/",
+      "Bread and Circuses Baking is a method of cooking food that uses prolonged dry heat, normally in an … Feb. 14, 2019 by Olivia Ava",
+      true
+    ],
+    "The Joy of (Baking) Soda": [
+      "/blog/joy-baking-soda/",
+      "The Joy of (Baking) Soda During the early years of European settlement of the Americas, settlers and some groups of … Feb. 8, 2019 by Lightnin' Hopkins, Roberta Johnson",
+      true
+    ],
+    "The Greatest Thing Since Sliced Bread": [
+      "/blog/sliced-bread/",
+      "The Greatest Thing Since Sliced Bread Sandwich bread (also referred to as sandwich loaf) is bread that is prepared specifically to … Feb. 2, 2019 by Roberta Johnson, Lightnin' Hopkins",
+      true
+    ],
+    "Tracking Wild Yeast": [
+      "/blog/wild-yeast/",
+      "Tracking Wild Yeast Yeasts, with their single-celled growth habit, can be contrasted with molds, which grow hyphae. Fungal … Jan. 12, 2019 by Roberta Johnson",
+      true
+    ]
+  },
+  "F-BLOG-003": {
+    "/blog/": [
+      {
+        "text": "baking",
+        "href": "/blog/tags/baking"
+      },
+      {
+        "text": "dessert",
+        "href": "/blog/tags/dessert"
+      },
+      {
+        "text": "fermentation",
+        "href": "/blog/tags/fermentation"
+      },
+      {
+        "text": "fire",
+        "href": "/blog/tags/fire"
+      },
+      {
+        "text": "grain",
+        "href": "/blog/tags/grain"
+      },
+      {
+        "text": "sandwich",
+        "href": "/blog/tags/sandwich"
+      },
+      {
+        "text": "soda",
+        "href": "/blog/tags/soda"
+      },
+      {
+        "text": "yeast",
+        "href": "/blog/tags/yeast"
+      }
+    ]
+  },
+  "F-BLOG-004": {
+    "yeast": [
+      [
+        "Tracking Wild Yeast",
+        "Bread and Circuses",
+        "The Joy of (Baking) Soda"
+      ],
+      {
+        "text": "Viewing all blog posts by yeast Tracking Wild Yeast Yeasts, with their single-celled growth habit, can be contrasted with molds, which grow hyphae. Fungal … Jan. 12, 2019 by Roberta Johnson Bread and Circuses Baking is a method of cooking food that uses prolonged dry heat, normally in an … Feb. 14, 2019 by Olivia Ava The Joy of (Baking) Soda During the early years of European settlement of the Americas, settlers and some groups of … Feb. 8, 2019 by Lightnin' Hopkins, Roberta Johnson",
+        "links": [
+          {
+            "text": "Tracking Wild Yeast Yeasts, with their single-celled growth habit, can be contrasted with molds, which grow hyphae. Fungal … Jan. 12, 2019 by Roberta Johnson",
+            "href": "/blog/wild-yeast/"
+          },
+          {
+            "text": "Bread and Circuses Baking is a method of cooking food that uses prolonged dry heat, normally in an … Feb. 14, 2019 by Olivia Ava",
+            "href": "/blog/bread-circuses/"
+          },
+          {
+            "text": "The Joy of (Baking) Soda During the early years of European settlement of the Americas, settlers and some groups of … Feb. 8, 2019 by Lightnin' Hopkins, Roberta Johnson",
+            "href": "/blog/joy-baking-soda/"
+          }
+        ],
+        "images": [
+          true,
+          true,
+          true
+        ],
+        "headings": [
+          "",
+          "Tracking Wild Yeast",
+          "Bread and Circuses",
+          "The Joy of (Baking) Soda"
+        ]
+      }
+    ],
+    "dessert": [
+      [
+        "Desserts with Benefits"
+      ],
+      {
+        "text": "Viewing all blog posts by dessert Desserts with Benefits A Boston cream pie is a yellow butter cake that is filled with custard or … Feb. 24, 2019 by Olivia Ava",
+        "links": [
+          {
+            "text": "Desserts with Benefits A Boston cream pie is a yellow butter cake that is filled with custard or … Feb. 24, 2019 by Olivia Ava",
+            "href": "/blog/desserts-benefits/"
+          }
+        ],
+        "images": [
+          true
+        ],
+        "headings": [
+          "",
+          "Desserts with Benefits"
+        ]
+      }
+    ]
+  },
+  "F-BLOG-005": {
+    "zzz": [
+      302,
+      "/blog/",
+      [
+        "There are no blog posts tagged with \"zzz\""
+      ]
+    ]
+  },
+  "F-BLOG-006": {
+    "0 posts": {
+      "text": "Blog Welcome to our blog Oh, snap. Looks like we were too busy baking to write any blog posts. Sorry.",
+      "links": [],
+      "images": [],
+      "headings": [
+        "Blog"
+      ]
+    }
+  },
+  "F-BLOG-007": {
+    "The Great Icelandic Baking Show": [
+      {
+        "text": "The Great Icelandic Baking Show Viking bakeries and Norse donuts Nordic bread culture has existed in Denmark, Finland, Norway, and Sweden from prehistoric time through to the present. Lightnin' Hopkins March 21, 2019 Four grain types dominated in the Nordic countries: barley and rye are the oldest; wheat and oats are more recent. During the Iron Age (500 AD – 1050 AD), rye became the most commonly used grain, followed by barley and oats. Rye was also the most commonly used grain for bread up until the beginning of the 20th century. Today, older grain types such as emmer and spelt are once again being cultivated and new bread types are being developed from these grains. Archaeological finds in Denmark indicate use of the two triticum (wheat) species, emmer and einkorn, during the Mesolithic Period (8900 BC – 3900 BC). There is no direct evidence of bread-making, but cereals have been crushed, cooked and served as porridge since at least 4,200 BC. During the Neolithic Period (3900 BC – 1800 BC), when agriculture was introduced, barley seems to have taken over to some extent, and ceramic plates apparently used for baking are found. Moulded cereals, with water added to make a dough and baked or fried in the shape of bread, are known as burial gifts in Iron Age graves (200 AD onwards) in the Mälardalen area of central Sweden. However, it is not certain that this bread was eaten; it could just have been a burial gift. During the Bronze Age (1800 BC – 500 AD), oats and the triticum species spelt seem to have been the most commonly used grains, and we see the first real ovens, probably used for baking small loaves and perhaps the first bread (probably around 400 AD). Baking Soda - Creative Commons Scandinavian soldiers in Roman times apparently learned baking techniques when working as mercenaries in the Roman army (200–400 AD). They subsequently took the technique home with them to show that they had been employed in high status work on the continent[citation needed]. Early Christian traditions promoted an interest in bread. Culturally, German traditions have influenced most of the bread types in the Nordic countries. In the eastern part of Finland, there is a cultural link to Russia and Slavic bread traditions. In the Nordic countries, bread was the main part of a meal until the late 18th century. Four different bread regions can be found in the Nordic area in the late 19th century. In the south, soft rye bread dominated. Further north came crisp bread, usually baked with rye, then thin and crispy barley bread. In the far north, soft barley loaves dominated. During the 19th century, potatoes began to become the centrepiece of meals and bread was put aside as an extra source of carbohydrates in a meal. Bread still retained its key function for breakfast, as the open sandwich is a starter for most Nordic people today and potatoes are used as a centrepiece in lunches and dinners. Fresh baked - Creative Commons A history of Nordic bread from around 1000 AD and some contemporary types and bread innovations is presented below. Countries are presented in alphabetic order (Denmark, Finland, Iceland, Norway and Sweden). The names of the bread types are mostly given in both the contemporary national language and in English. Tagged with: grain fermentation",
+        "links": [
+          {
+            "text": "grain",
+            "href": "/blog/tags/grain"
+          },
+          {
+            "text": "fermentation",
+            "href": "/blog/tags/fermentation"
+          }
+        ],
+        "images": [
+          true,
+          true,
+          true
+        ],
+        "headings": [
+          "The Great Icelandic Baking Show"
+        ]
+      },
+      [
+        "Lightnin' Hopkins"
+      ],
+      [
+        true
+      ]
+    ]
+  },
+  "F-BLOG-008": {
+    "/blog/": [
+      "The Great Icelandic Baking Show",
+      "Desserts with Benefits",
+      "Bread and Circuses",
+      "The Joy of (Baking) Soda",
+      "The Greatest Thing Since Sliced Bread"
+    ],
+    "/blog/tags/yeast/": [
+      "Bread and Circuses",
+      "The Joy of (Baking) Soda"
+    ]
+  },
+  "F-BLOG-009": {
+    "photo=True subtitle=True": [
+      [
+        "The Great Icelandic Baking Show"
+      ],
+      [
+        "Bakery news"
+      ],
+      [
+        1000,
+        314
+      ]
+    ],
+    "photo=False subtitle=True": [
+      [
+        "The Great Icelandic Baking Show"
+      ],
+      [
+        "Bakery news"
+      ],
+      null
+    ],
+    "photo=False subtitle=False": [
+      [
+        "The Great Icelandic Baking Show"
+      ],
+      [],
+      null
+    ]
+  },
+  "F-BLOG-010": {
+    "empty": [
+      302,
+      "/blog/",
+      []
+    ]
+  },
+  "F-BLOG-011": {
+    "/blog/icelandic-baking/": 404
+  }
+}

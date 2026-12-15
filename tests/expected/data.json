@@ -1,0 +1,61 @@
+{
+  "F-DATA-001": {
+    "페이지 수": {
+      "전체": 31,
+      "공개": 31
+    },
+    "페이지 종류별 수": {
+      "base.formpage": 1,
+      "base.gallerypage": 1,
+      "base.homepage": 1,
+      "base.standardpage": 1,
+      "blog.blogindexpage": 1,
+      "blog.blogpage": 6,
+      "breads.breadpage": 11,
+      "breads.breadsindexpage": 1,
+      "locations.locationpage": 6,
+      "locations.locationsindexpage": 1,
+      "wagtailcore.page": 1
+    },
+    "이미지 · 문서 수": {
+      "이미지": 37,
+      "문서": 0
+    },
+    "컬렉션 Bakeries의 이미지 수": 11
+  },
+  "F-DATA-002": {
+    "종류별 개수": {
+      "People": 4,
+      "FooterText": 1,
+      "BreadType": 18,
+      "Country": 25,
+      "BreadIngredient": 5,
+      "Tag": 13,
+      "Collection": 4,
+      "FormSubmission": 1,
+      "Query": 3
+    },
+    "검색어 기록": [
+      "chocolate",
+      "circus",
+      "london"
+    ],
+    "날짜별 조회수": [
+      [
+        "chocolate",
+        "2019-02-11",
+        2
+      ],
+      [
+        "circus",
+        "2019-02-24",
+        1
+      ],
+      [
+        "london",
+        "2019-02-15",
+        1
+      ]
+    ]
+  }
+}

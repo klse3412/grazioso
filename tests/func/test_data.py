@@ -56,3 +56,8 @@ class DataTests(BakeryTestCase):
         # Then: 원본이 낸 개수와 같다(검색어 기록 3건이 그대로여야 한다)
         self.observe('F-DATA-002', '종류별 개수', counts)
         self.observe('F-DATA-002', '검색어 기록', sorted(Query.objects.values_list('query_string', flat=True)))
+        self.observe('F-DATA-002', '날짜별 조회수', [
+            [query.query_string, day.date.isoformat(), day.hits]
+            for query in Query.objects.order_by('query_string')
+            for day in query.daily_hits.order_by('date')
+        ])

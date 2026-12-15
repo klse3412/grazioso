@@ -15,7 +15,7 @@ def promo_parts(soup):
     promo = soup.select_one('.promo')
     return {
         '제목': norm(promo.h3.get_text()) if promo.h3 else None,
-        '문구 시작': norm(promo.select_one('.promo-text').get_text())[:40] if promo.select_one('.promo-text') else None,
+        '문구': norm(promo.select_one('.promo-text').get_text(' ')) if promo.select_one('.promo-text') else None,
         '이미지 있음': promo.find('img') is not None,
     }
 
@@ -88,9 +88,12 @@ class HomeTests(BakeryTestCase):
         # Then: 섹션마다 제목과 항목(개수 제한: 4 · 3 · 6)
         for name in ['feature-1', 'feature-2', 'feature-3']:
             self.observe('F-HOME-004', '홈: ' + name, sections[name])
-        # Given: 섹션 1을 비운 데이터
+        # Given: 각 섹션을 하나씩 비운다.
         home = self.home()
-        home.featured_section_1 = None
-        home.save()
-        # When/Then: 그 섹션 제목과 항목이 모두 안 보인다
-        self.observe('F-HOME-004', '섹션 1을 비움', featured_sections(self.get_soup('/'))['feature-1'])
+        for number in (1, 2, 3):
+            field = 'featured_section_%s' % number
+            original = getattr(home, field)
+            setattr(home, field, None)
+            home.save()
+            self.observe('F-HOME-004', '섹션 %s을 비움' % number, featured_sections(self.get_soup('/')))
+            setattr(home, field, original)

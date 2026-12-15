@@ -1,0 +1,466 @@
+{
+  "F-SEARCH-001": {
+    "bread": {
+      "text": "Search results You searched for “bread” Bread Bagel Bread Black bread Blog post: Bread and Circuses Blog post: The Great Icelandic Baking Show Blog post: The Joy of (Baking) Soda Blog post: The Greatest Thing Since Sliced Bread",
+      "links": [
+        {
+          "text": "Bagel",
+          "href": "/breads/bagel/"
+        },
+        {
+          "text": "Black bread",
+          "href": "/breads/black-bread/"
+        },
+        {
+          "text": "Bread and Circuses",
+          "href": "/blog/bread-circuses/"
+        },
+        {
+          "text": "The Great Icelandic Baking Show",
+          "href": "/blog/icelandic-baking/"
+        },
+        {
+          "text": "The Joy of (Baking) Soda",
+          "href": "/blog/joy-baking-soda/"
+        },
+        {
+          "text": "The Greatest Thing Since Sliced Bread",
+          "href": "/blog/sliced-bread/"
+        }
+      ],
+      "images": [],
+      "headings": [
+        "Search results",
+        "Bread Bagel",
+        "Bread Black bread",
+        "Blog post: Bread and Circuses",
+        "Blog post: The Great Icelandic Baking Show",
+        "Blog post: The Joy of (Baking) Soda",
+        "Blog post: The Greatest Thing Since Sliced Bread"
+      ]
+    },
+    "sourdough": {
+      "text": "Search results You searched for “sourdough” Blog post: The Greatest Thing Since Sliced Bread",
+      "links": [
+        {
+          "text": "The Greatest Thing Since Sliced Bread",
+          "href": "/blog/sliced-bread/"
+        }
+      ],
+      "images": [],
+      "headings": [
+        "Search results",
+        "Blog post: The Greatest Thing Since Sliced Bread"
+      ]
+    },
+    "Iceland": {
+      "text": "Search results You searched for “Iceland” Location: Hof Location: Reykjavik Location: Vik Location: Selfoss Location: Höfn Location: Akranes Blog post: The Great Icelandic Baking Show",
+      "links": [
+        {
+          "text": "Hof",
+          "href": "/locations/new-york/"
+        },
+        {
+          "text": "Reykjavik",
+          "href": "/locations/reykjavik/"
+        },
+        {
+          "text": "Vik",
+          "href": "/locations/london/"
+        },
+        {
+          "text": "Selfoss",
+          "href": "/locations/wellington/"
+        },
+        {
+          "text": "Höfn",
+          "href": "/locations/hofn/"
+        },
+        {
+          "text": "Akranes",
+          "href": "/locations/akranes/"
+        },
+        {
+          "text": "The Great Icelandic Baking Show",
+          "href": "/blog/icelandic-baking/"
+        }
+      ],
+      "images": [],
+      "headings": [
+        "Search results",
+        "Location: Hof",
+        "Location: Reykjavik",
+        "Location: Vik",
+        "Location: Selfoss",
+        "Location: Höfn",
+        "Location: Akranes",
+        "Blog post: The Great Icelandic Baking Show"
+      ]
+    },
+    "baguette": {
+      "text": "Search results You searched for “baguette” Bread Baguette",
+      "links": [
+        {
+          "text": "Baguette",
+          "href": "/breads/baguette-french-stick-french-bread/"
+        }
+      ],
+      "images": [],
+      "headings": [
+        "Search results",
+        "Bread Baguette"
+      ]
+    },
+    "with description": {
+      "text": "Search results You searched for “baguette” Bread Baguette Fresh from our oven",
+      "links": [
+        {
+          "text": "Baguette",
+          "href": "/breads/baguette-french-stick-french-bread/"
+        }
+      ],
+      "images": [],
+      "headings": [
+        "Search results",
+        "Bread Baguette"
+      ]
+    }
+  },
+  "F-SEARCH-002": {
+    "zzzzqq": {
+      "text": "Search results No results found",
+      "links": [],
+      "images": [],
+      "headings": [
+        "Search results"
+      ]
+    }
+  },
+  "F-SEARCH-003": {
+    "/search/": {
+      "text": "Search results You didn’t search for anything!",
+      "links": [],
+      "images": [],
+      "headings": [
+        "Search results"
+      ]
+    }
+  },
+  "F-SEARCH-004": {
+    "10 page=1": {
+      "text": "Search results You searched for “Batchloaf” Blog post: Batchloaf 01 Blog post: Batchloaf 02 Blog post: Batchloaf 03 Blog post: Batchloaf 04 Blog post: Batchloaf 05 Blog post: Batchloaf 06 Blog post: Batchloaf 07 Blog post: Batchloaf 08 Blog post: Batchloaf 09 Blog post: Batchloaf 10",
+      "links": [
+        {
+          "text": "Batchloaf 01",
+          "href": "/blog/batchloaf-01/"
+        },
+        {
+          "text": "Batchloaf 02",
+          "href": "/blog/batchloaf-02/"
+        },
+        {
+          "text": "Batchloaf 03",
+          "href": "/blog/batchloaf-03/"
+        },
+        {
+          "text": "Batchloaf 04",
+          "href": "/blog/batchloaf-04/"
+        },
+        {
+          "text": "Batchloaf 05",
+          "href": "/blog/batchloaf-05/"
+        },
+        {
+          "text": "Batchloaf 06",
+          "href": "/blog/batchloaf-06/"
+        },
+        {
+          "text": "Batchloaf 07",
+          "href": "/blog/batchloaf-07/"
+        },
+        {
+          "text": "Batchloaf 08",
+          "href": "/blog/batchloaf-08/"
+        },
+        {
+          "text": "Batchloaf 09",
+          "href": "/blog/batchloaf-09/"
+        },
+        {
+          "text": "Batchloaf 10",
+          "href": "/blog/batchloaf-10/"
+        }
+      ],
+      "images": [],
+      "headings": [
+        "Search results",
+        "Blog post: Batchloaf 01",
+        "Blog post: Batchloaf 02",
+        "Blog post: Batchloaf 03",
+        "Blog post: Batchloaf 04",
+        "Blog post: Batchloaf 05",
+        "Blog post: Batchloaf 06",
+        "Blog post: Batchloaf 07",
+        "Blog post: Batchloaf 08",
+        "Blog post: Batchloaf 09",
+        "Blog post: Batchloaf 10"
+      ]
+    },
+    "10 page=2": {
+      "text": "Search results You searched for “Batchloaf” Blog post: Batchloaf 01 Blog post: Batchloaf 02 Blog post: Batchloaf 03 Blog post: Batchloaf 04 Blog post: Batchloaf 05 Blog post: Batchloaf 06 Blog post: Batchloaf 07 Blog post: Batchloaf 08 Blog post: Batchloaf 09 Blog post: Batchloaf 10",
+      "links": [
+        {
+          "text": "Batchloaf 01",
+          "href": "/blog/batchloaf-01/"
+        },
+        {
+          "text": "Batchloaf 02",
+          "href": "/blog/batchloaf-02/"
+        },
+        {
+          "text": "Batchloaf 03",
+          "href": "/blog/batchloaf-03/"
+        },
+        {
+          "text": "Batchloaf 04",
+          "href": "/blog/batchloaf-04/"
+        },
+        {
+          "text": "Batchloaf 05",
+          "href": "/blog/batchloaf-05/"
+        },
+        {
+          "text": "Batchloaf 06",
+          "href": "/blog/batchloaf-06/"
+        },
+        {
+          "text": "Batchloaf 07",
+          "href": "/blog/batchloaf-07/"
+        },
+        {
+          "text": "Batchloaf 08",
+          "href": "/blog/batchloaf-08/"
+        },
+        {
+          "text": "Batchloaf 09",
+          "href": "/blog/batchloaf-09/"
+        },
+        {
+          "text": "Batchloaf 10",
+          "href": "/blog/batchloaf-10/"
+        }
+      ],
+      "images": [],
+      "headings": [
+        "Search results",
+        "Blog post: Batchloaf 01",
+        "Blog post: Batchloaf 02",
+        "Blog post: Batchloaf 03",
+        "Blog post: Batchloaf 04",
+        "Blog post: Batchloaf 05",
+        "Blog post: Batchloaf 06",
+        "Blog post: Batchloaf 07",
+        "Blog post: Batchloaf 08",
+        "Blog post: Batchloaf 09",
+        "Blog post: Batchloaf 10"
+      ]
+    },
+    "11 page=1": {
+      "text": "Search results You searched for “Batchloaf” Blog post: Batchloaf 01 Blog post: Batchloaf 02 Blog post: Batchloaf 03 Blog post: Batchloaf 04 Blog post: Batchloaf 05 Blog post: Batchloaf 06 Blog post: Batchloaf 07 Blog post: Batchloaf 08 Blog post: Batchloaf 09 Blog post: Batchloaf 10",
+      "links": [
+        {
+          "text": "Batchloaf 01",
+          "href": "/blog/batchloaf-01/"
+        },
+        {
+          "text": "Batchloaf 02",
+          "href": "/blog/batchloaf-02/"
+        },
+        {
+          "text": "Batchloaf 03",
+          "href": "/blog/batchloaf-03/"
+        },
+        {
+          "text": "Batchloaf 04",
+          "href": "/blog/batchloaf-04/"
+        },
+        {
+          "text": "Batchloaf 05",
+          "href": "/blog/batchloaf-05/"
+        },
+        {
+          "text": "Batchloaf 06",
+          "href": "/blog/batchloaf-06/"
+        },
+        {
+          "text": "Batchloaf 07",
+          "href": "/blog/batchloaf-07/"
+        },
+        {
+          "text": "Batchloaf 08",
+          "href": "/blog/batchloaf-08/"
+        },
+        {
+          "text": "Batchloaf 09",
+          "href": "/blog/batchloaf-09/"
+        },
+        {
+          "text": "Batchloaf 10",
+          "href": "/blog/batchloaf-10/"
+        }
+      ],
+      "images": [],
+      "headings": [
+        "Search results",
+        "Blog post: Batchloaf 01",
+        "Blog post: Batchloaf 02",
+        "Blog post: Batchloaf 03",
+        "Blog post: Batchloaf 04",
+        "Blog post: Batchloaf 05",
+        "Blog post: Batchloaf 06",
+        "Blog post: Batchloaf 07",
+        "Blog post: Batchloaf 08",
+        "Blog post: Batchloaf 09",
+        "Blog post: Batchloaf 10"
+      ]
+    },
+    "11 page=2": {
+      "text": "Search results You searched for “Batchloaf” Blog post: Batchloaf 11",
+      "links": [
+        {
+          "text": "Batchloaf 11",
+          "href": "/blog/batchloaf-11/"
+        }
+      ],
+      "images": [],
+      "headings": [
+        "Search results",
+        "Blog post: Batchloaf 11"
+      ]
+    },
+    "11 page=999": {
+      "text": "Search results You searched for “Batchloaf” Blog post: Batchloaf 11",
+      "links": [
+        {
+          "text": "Batchloaf 11",
+          "href": "/blog/batchloaf-11/"
+        }
+      ],
+      "images": [],
+      "headings": [
+        "Search results",
+        "Blog post: Batchloaf 11"
+      ]
+    },
+    "11 page=abc": {
+      "text": "Search results You searched for “Batchloaf” Blog post: Batchloaf 01 Blog post: Batchloaf 02 Blog post: Batchloaf 03 Blog post: Batchloaf 04 Blog post: Batchloaf 05 Blog post: Batchloaf 06 Blog post: Batchloaf 07 Blog post: Batchloaf 08 Blog post: Batchloaf 09 Blog post: Batchloaf 10",
+      "links": [
+        {
+          "text": "Batchloaf 01",
+          "href": "/blog/batchloaf-01/"
+        },
+        {
+          "text": "Batchloaf 02",
+          "href": "/blog/batchloaf-02/"
+        },
+        {
+          "text": "Batchloaf 03",
+          "href": "/blog/batchloaf-03/"
+        },
+        {
+          "text": "Batchloaf 04",
+          "href": "/blog/batchloaf-04/"
+        },
+        {
+          "text": "Batchloaf 05",
+          "href": "/blog/batchloaf-05/"
+        },
+        {
+          "text": "Batchloaf 06",
+          "href": "/blog/batchloaf-06/"
+        },
+        {
+          "text": "Batchloaf 07",
+          "href": "/blog/batchloaf-07/"
+        },
+        {
+          "text": "Batchloaf 08",
+          "href": "/blog/batchloaf-08/"
+        },
+        {
+          "text": "Batchloaf 09",
+          "href": "/blog/batchloaf-09/"
+        },
+        {
+          "text": "Batchloaf 10",
+          "href": "/blog/batchloaf-10/"
+        }
+      ],
+      "images": [],
+      "headings": [
+        "Search results",
+        "Blog post: Batchloaf 01",
+        "Blog post: Batchloaf 02",
+        "Blog post: Batchloaf 03",
+        "Blog post: Batchloaf 04",
+        "Blog post: Batchloaf 05",
+        "Blog post: Batchloaf 06",
+        "Blog post: Batchloaf 07",
+        "Blog post: Batchloaf 08",
+        "Blog post: Batchloaf 09",
+        "Blog post: Batchloaf 10"
+      ]
+    }
+  },
+  "F-SEARCH-005": {
+    "bread": [
+      "get",
+      "/search?q=bread",
+      {
+        "text": "Search results You searched for “bread” Bread Bagel Bread Black bread Blog post: Bread and Circuses Blog post: The Great Icelandic Baking Show Blog post: The Joy of (Baking) Soda Blog post: The Greatest Thing Since Sliced Bread",
+        "links": [
+          {
+            "text": "Bagel",
+            "href": "/breads/bagel/"
+          },
+          {
+            "text": "Black bread",
+            "href": "/breads/black-bread/"
+          },
+          {
+            "text": "Bread and Circuses",
+            "href": "/blog/bread-circuses/"
+          },
+          {
+            "text": "The Great Icelandic Baking Show",
+            "href": "/blog/icelandic-baking/"
+          },
+          {
+            "text": "The Joy of (Baking) Soda",
+            "href": "/blog/joy-baking-soda/"
+          },
+          {
+            "text": "The Greatest Thing Since Sliced Bread",
+            "href": "/blog/sliced-bread/"
+          }
+        ],
+        "images": [],
+        "headings": [
+          "Search results",
+          "Bread Bagel",
+          "Bread Black bread",
+          "Blog post: Bread and Circuses",
+          "Blog post: The Great Icelandic Baking Show",
+          "Blog post: The Joy of (Baking) Soda",
+          "Blog post: The Greatest Thing Since Sliced Bread"
+        ]
+      }
+    ]
+  },
+  "F-SEARCH-006": {
+    "/search/?q=bread": {
+      "bread": 1
+    },
+    "/search/": {}
+  }
+}

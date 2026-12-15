@@ -1,0 +1,205 @@
+{
+  "F-LOC-001": {
+    "/locations/": [
+      "Akranes",
+      "Hof",
+      "Höfn",
+      "Reykjavik",
+      "Selfoss",
+      "Vik"
+    ]
+  },
+  "F-LOC-002": {
+    "Reykjavik MON 08:59": "Sorry, this location is currently closed",
+    "Reykjavik MON 09:00": "This location is currently open",
+    "Reykjavik MON 10:00": "This location is currently open",
+    "Reykjavik MON 18:00": "This location is currently open",
+    "Reykjavik MON 18:01": "Sorry, this location is currently closed",
+    "Reykjavik TUE 10:00": "Sorry, this location is currently closed",
+    "Reykjavik WED 10:00": "This location is currently open",
+    "Reykjavik THU 10:00": "Sorry, this location is currently closed",
+    "Reykjavik FRI 10:00": "This location is currently open",
+    "Reykjavik SUN 12:00": "Sorry, this location is currently closed",
+    "Selfoss TUE 12:00": "Sorry, this location is currently closed"
+  },
+  "F-LOC-003": {
+    "Reykjavik": [
+      "MON : 9 a.m. - 6 p.m.",
+      "TUES : 9 a.m. - 8 p.m.",
+      "WED : 6 a.m. - 6 p.m.",
+      "THUR : 9 a.m. - 10 p.m.",
+      "FRI : 9 a.m. - 6 p.m.",
+      "SAT : 9 a.m. - 1 p.m.",
+      "SUN : Closed"
+    ],
+    "Vik": [
+      "MON : 6 a.m. - 8 p.m.",
+      "TUES : 5 a.m. - 9 p.m.",
+      "WED : 8 a.m. - 6 p.m.",
+      "THUR : 7 a.m. - 7 p.m.",
+      "FRI : Closed",
+      "SAT : 7 a.m. - 7 p.m.",
+      "SUN : 9 a.m. - noon"
+    ]
+  },
+  "F-LOC-004": {
+    "Reykjavik": {
+      "address": [
+        "Laugavegur 36,",
+        "101 Reykjavík,",
+        "Iceland"
+      ],
+      "coordinates": [
+        [
+          "lat",
+          "64.144018"
+        ],
+        [
+          "lng",
+          "-21.950953"
+        ],
+        [
+          "lat",
+          "64.144018"
+        ],
+        [
+          "lng",
+          "-21.950953"
+        ]
+      ],
+      "map": true,
+      "key present": true
+    },
+    "Akranes": {
+      "address": [
+        "Skagabraut 43,",
+        "300 Akranes,",
+        "Iceland"
+      ],
+      "coordinates": [
+        [
+          "lat",
+          "64.3214253"
+        ],
+        [
+          "lng",
+          "-22.0674947"
+        ],
+        [
+          "lat",
+          "64.3214253"
+        ],
+        [
+          "lng",
+          "-22.0674947"
+        ]
+      ],
+      "map": true,
+      "key present": true
+    }
+  },
+  "F-LOC-005": {
+    "Akranes": [
+      [
+        {
+          "text": "Akranes",
+          "href": "/locations/akranes/"
+        },
+        {
+          "text": "Map",
+          "href": "https://google.com/maps/?q=64.3214253,-22.0674947"
+        }
+      ],
+      "Skagabraut 43, 300 Akranes, Iceland",
+      [
+        660,
+        270
+      ]
+    ],
+    "Hof": [
+      [
+        {
+          "text": "Hof",
+          "href": "/locations/new-york/"
+        },
+        {
+          "text": "Map",
+          "href": "https://google.com/maps/?q=63.9095213,-16.7093877"
+        }
+      ],
+      "Hof 2, Lækjarhús, 785 Öræfi, Iceland",
+      [
+        660,
+        270
+      ]
+    ],
+    "Höfn": [
+      [
+        {
+          "text": "Höfn",
+          "href": "/locations/hofn/"
+        },
+        {
+          "text": "Map",
+          "href": "https://google.com/maps/?q=64.2518583,-15.2037097"
+        }
+      ],
+      "Hafnarbraut, 780 Höfn í Hornafirði, Iceland",
+      [
+        660,
+        270
+      ]
+    ],
+    "Reykjavik": [
+      [
+        {
+          "text": "Reykjavik",
+          "href": "/locations/reykjavik/"
+        },
+        {
+          "text": "Map",
+          "href": "https://google.com/maps/?q=64.144018, -21.950953"
+        }
+      ],
+      "Laugavegur 36, 101 Reykjavík, Iceland",
+      [
+        660,
+        270
+      ]
+    ],
+    "Selfoss": [
+      [
+        {
+          "text": "Selfoss",
+          "href": "/locations/wellington/"
+        },
+        {
+          "text": "Map",
+          "href": "https://google.com/maps/?q=63.9375899, -21.0419085"
+        }
+      ],
+      "Eyravegur, 800 Selfoss, Iceland",
+      [
+        660,
+        270
+      ]
+    ],
+    "Vik": [
+      [
+        {
+          "text": "Vik",
+          "href": "/locations/london/"
+        },
+        {
+          "text": "Map",
+          "href": "https://google.com/maps/?q=63.419061,-19.0064982"
+        }
+      ],
+      "Klettsvegi 1, 870 Vík, Iceland",
+      [
+        660,
+        270
+      ]
+    ]
+  }
+}

@@ -1,0 +1,265 @@
+{
+  "F-PAGE-001": {
+    "/about/": {
+      "text": "About Welcome to the Wagtail Demo Site! If you've gotten this far, congratulations - you're running an instance of a killer content management system written for and on top of Django, the framework for perfectionists with deadlines. What does Wagtail get you that Django alone does not? Focus on content creators/managers, rather than developers (but developer-friendly!) \"Page-centric\" content modeling Beautiful, modern, intuitive user interface optimized for content people Super-powerful hierarchical content management (\"content trees\") User- and group-based permissions system attached to content hierarchies Flexible image resizing with a ton of image display helpers Innovative \" StreamFields \" as an alternative to traditional \"anything goes\" rich text fields Intuitive choosers for embedded Pages, Images, Documents and other content Native integration with ElasticSearch to help you build powerful search features Template tags to help create image renditions, smart links, and to navigate content trees If you're new to Wagtail, there are two primary paths to learning: The source code that powers this demo site The official tutorial",
+      "links": [
+        {
+          "text": "StreamFields",
+          "href": "https://torchbox.com/blog/rich-text-fields-and-faster-horses/"
+        },
+        {
+          "text": "tutorial",
+          "href": "https://docs.wagtail.org/en/stable/getting_started/index.html"
+        }
+      ],
+      "images": [
+        true
+      ],
+      "headings": [
+        "About",
+        "Welcome to the Wagtail Demo Site!"
+      ]
+    }
+  },
+  "F-PAGE-002": {
+    "heading_block h2": {
+      "text": "About Heading",
+      "headings": [
+        [
+          "h2",
+          "Heading"
+        ]
+      ],
+      "images": [],
+      "embed": [],
+      "emphasis": [],
+      "quote": []
+    },
+    "heading_block h3": {
+      "text": "About Heading",
+      "headings": [
+        [
+          "h3",
+          "Heading"
+        ]
+      ],
+      "images": [],
+      "embed": [],
+      "emphasis": [],
+      "quote": []
+    },
+    "heading_block h4": {
+      "text": "About Heading",
+      "headings": [
+        [
+          "h4",
+          "Heading"
+        ]
+      ],
+      "images": [],
+      "embed": [],
+      "emphasis": [],
+      "quote": []
+    },
+    "heading_block": {
+      "text": "About",
+      "headings": [],
+      "images": [],
+      "embed": [],
+      "emphasis": [],
+      "quote": []
+    },
+    "image_block": {
+      "text": "About Loaf - Lee",
+      "headings": [],
+      "images": [
+        [
+          600,
+          600
+        ]
+      ],
+      "embed": [],
+      "emphasis": [],
+      "quote": []
+    },
+    "block_quote": {
+      "text": "About Fresh bread Baker",
+      "headings": [],
+      "images": [],
+      "embed": [],
+      "emphasis": [],
+      "quote": [
+        "Fresh bread Baker"
+      ]
+    },
+    "embed_block": {
+      "text": "About",
+      "headings": [],
+      "images": [],
+      "embed": [
+        "https://embed.example.test/video"
+      ],
+      "emphasis": [],
+      "quote": []
+    },
+    "paragraph_block": {
+      "text": "About Enjoy bread",
+      "headings": [],
+      "images": [],
+      "embed": [],
+      "emphasis": [
+        "bread"
+      ],
+      "quote": []
+    }
+  },
+  "F-PAGE-003": {
+    "/": [
+      "\n        \n            \n                Wagtail demo bakery\n            \n            \n                Home\n            \n        \n    ",
+      ""
+    ],
+    "/about/": [
+      "\n        \n            \n                Wagtail demo bakery\n            \n            \n                About\n            \n        \n    ",
+      ""
+    ],
+    "/blog/": [
+      "\n        \n            \n                Wagtail demo bakery\n            \n            \n                Wagtail Bakeries Blog\n            \n        \n    ",
+      ""
+    ],
+    "/search/": [
+      "\n        \n            \n                Wagtail demo bakery\n            \n            \n                \n            \n        \n    ",
+      ""
+    ],
+    "/search/?q=bread": [
+      "\n        \n            \n                Wagtail demo bakery\n            \n            \n                \n            \n        \n    ",
+      ""
+    ],
+    "/nope/": [
+      "\n        \n            \n                Wagtail demo bakery\n            \n            \n                \n            \n        \n    ",
+      ""
+    ],
+    "SEO": [
+      "\n        \n            \n                Wagtail demo bakery\n            \n            \n                Our bakery\n            \n        \n    ",
+      "Bread and more"
+    ]
+  },
+  "F-PAGE-004": {
+    "/": [
+      [
+        200,
+        "image/jpeg",
+        true
+      ],
+      [
+        1080,
+        339
+      ]
+    ],
+    "/breads/": [
+      [
+        200,
+        "image/jpeg",
+        true
+      ],
+      [
+        180,
+        180
+      ]
+    ],
+    "/blog/": [
+      [
+        200,
+        "image/jpeg",
+        true
+      ],
+      [
+        850,
+        450
+      ]
+    ],
+    "/locations/": [
+      [
+        200,
+        "image/jpeg",
+        true
+      ],
+      [
+        660,
+        270
+      ]
+    ],
+    "/gallery/": [
+      [
+        200,
+        "image/jpeg",
+        true
+      ],
+      [
+        285,
+        200
+      ]
+    ],
+    "/blog/icelandic-baking/": [
+      [
+        200,
+        "image/jpeg",
+        true
+      ],
+      [
+        50,
+        50
+      ]
+    ]
+  },
+  "F-PAGE-005": {
+    "href": [
+      [
+        200,
+        "text/css",
+        true
+      ],
+      [
+        200,
+        "text/css",
+        true
+      ],
+      [
+        200,
+        "text/css",
+        true
+      ],
+      [
+        200,
+        "text/css",
+        true
+      ],
+      [
+        200,
+        "text/css",
+        true
+      ],
+      [
+        200,
+        "text/css",
+        true
+      ],
+      [
+        200,
+        "text/css",
+        true
+      ]
+    ],
+    "src": [
+      [
+        200,
+        "application/javascript",
+        true
+      ],
+      [
+        200,
+        "application/javascript",
+        true
+      ]
+    ]
+  }
+}

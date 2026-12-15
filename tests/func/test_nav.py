@@ -12,7 +12,7 @@ ICON_CLASSES = ['fa-github', 'fa-twitter', 'fa-link']
 FONT_EXTENSIONS = ('.eot', '.woff', '.woff2', '.ttf', '.svg', '.otf')
 
 
-def icon_css_report(soup):
+def icon_css_report(soup, get):
     """푸터 아이콘을 그리는 CSS가 아이콘 규칙과 글꼴 파일을 모두 갖췄는지(파일 이름이 아니라 결과만)."""
     rules = dict.fromkeys(ICON_CLASSES, False)
     fonts_found = []
@@ -34,7 +34,9 @@ def icon_css_report(soup):
                 ref = ref.strip('\'" ').split('?')[0].split('#')[0]
                 if ref.lower().endswith(FONT_EXTENSIONS):
                     font_rel = posixpath.normpath(posixpath.join(posixpath.dirname(rel), ref))
-                    fonts_found.append(bool(finders.find(font_rel)))
+                    response = get(settings.STATIC_URL + font_rel)
+                    fonts_found.append(response.status_code == 200)
+                    response.close()
     return {'아이콘 규칙': rules, '글꼴 파일을 모두 찾음': bool(fonts_found) and all(fonts_found)}
 
 
@@ -49,7 +51,7 @@ class NavTests(BakeryTestCase):
         menu = top_menu(soup)
         # Then: 메뉴 6개가 순서대로 · 링크가 모두 열린다 · 홈에서 모든 화면에 갈 수 있다
         self.observe('F-NAV-001', '홈: 메뉴 항목(이름 · 주소 · 순서)', menu)
-        for href in MENU_LINKS:
+        for href in [item['href'] for item in menu]:
             self.observe('F-NAV-001', '메뉴 링크 요청: ' + href, self.get(href).status_code)
         self.observe('F-NAV-001', '홈에서 갈 수 있는 화면(메뉴 주소)', sorted(m['href'] for m in menu))
 
@@ -61,22 +63,10 @@ class NavTests(BakeryTestCase):
             self.observe('F-NAV-002', path + ' 요청 → 활성 항목', [m['text'] for m in menu if m['active']])
 
     # 기능: 좁은 화면에서 ☰ 단추를 누르면 메뉴가 열린다 · F-NAV-003 · T-NAV-003-FUNC-001
-    # 주의: 누르면 열리는 동작은 브라우저에서만 확인된다(사람 확인 항목). 여기서는 동작에 필요한 부품이 그대로인지만 본다.
-    def test_mobile_menu_toggle_parts(self):
-        # Given/When: 홈을 연다
-        soup = self.get_soup('/')
-        button = soup.find('button', attrs={'aria-label': 'Mobile menu'})
-        nav = soup.find(id='main-navigation')
-        scripts = [s['src'].rsplit('/', 1)[-1] for s in soup.body.find_all('script', src=True)]
-        # Then: ☰ 단추 · 접힌 메뉴 · 여는 스크립트가 있다
-        self.observe('F-NAV-003', '☰ 단추와 접히는 메뉴', {
-            '단추 있음': button is not None,
-            '단추가 여는 메뉴': button.get('data-target') if button else None,
-            '단추 동작 방식': button.get('data-toggle') if button else None,
-            '메뉴가 처음에 접힘': 'collapse' in (nav.get('class') or []) if nav else None,
-            '메뉴 항목 수': len(nav.find_all('li')) if nav else None,
-        })
-        self.observe('F-NAV-003', '메뉴를 여는 스크립트', scripts)
+    def test_mobile_menu_opens(self):
+        from tests.mobile import mobile_menu
+
+        self.observe('F-NAV-003', '480px', mobile_menu(self.get_soup('/')))
 
     # 기능: 로고를 누르면 홈으로 간다 · F-NAV-004 · T-NAV-004-FUNC-001
     def test_logo_links_home(self):
@@ -95,7 +85,8 @@ class NavTests(BakeryTestCase):
     # 기능: 모든 화면 아래에 푸터 문구가 보인다 · F-NAV-006 · T-NAV-006-FUNC-001
     def test_footer_text_on_every_page(self):
         # Given/When/Then: 아무 화면
-        for path in ['/', '/breads/', '/blog/']:
+        for path in ['/', *MENU_LINKS, '/search/', self.url('Baguette'), self.url('Reykjavik'),
+                     self.url('Tracking Wild Yeast'), '/blog/tags/yeast/']:
             self.observe('F-NAV-006', path + ' 푸터 문구', footer_copyright(self.get_soup(path)))
 
     # 기능: 없는 주소는 404 화면이 나온다 · F-NAV-007 · T-NAV-007-FUNC-001
@@ -123,4 +114,4 @@ class NavTests(BakeryTestCase):
             icon = [c for c in a.find_all('i')[-1].get('class', []) if c in ICON_CLASSES]
             links.append({'링크': a.get('href'), '아이콘': icon})
         self.observe('F-NAV-008', '푸터 링크와 아이콘', links)
-        self.observe('F-NAV-008', '아이콘 CSS와 글꼴', icon_css_report(soup))
+        self.observe('F-NAV-008', '아이콘 CSS와 글꼴', icon_css_report(soup, self.get))
